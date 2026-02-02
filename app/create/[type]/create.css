@@ -1,0 +1,261 @@
+.create-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.create-box, .success-box {
+  background: white;
+  border-radius: 30px;
+  padding: 3rem;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+}
+
+.create-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.create-icon {
+  font-size: 5rem;
+  margin-bottom: 1rem;
+}
+
+.create-title {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.5rem;
+  color: #2D3561;
+  margin-bottom: 0.5rem;
+}
+
+.create-subtitle {
+  color: #666;
+  font-size: 1.1rem;
+}
+
+.create-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #2D3561;
+  font-size: 1.1rem;
+}
+
+.form-group small {
+  color: #999;
+  font-size: 0.9rem;
+}
+
+.form-input, .form-textarea {
+  padding: 1rem 1.5rem;
+  font-size: 1.1rem;
+  border: 3px solid #E0E0E0;
+  border-radius: 15px;
+  font-family: 'Fredoka', sans-serif;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.form-input:focus, .form-textarea:focus {
+  border-color: #FF6B9D;
+  box-shadow: 0 0 20px rgba(255, 107, 157, 0.2);
+  transform: scale(1.02);
+}
+
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.char-count {
+  text-align: right;
+  color: #999;
+  font-size: 0.9rem;
+}
+
+.submit-btn {
+  padding: 1.2rem 2rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #FF6B9D 0%, #C779D0 100%);
+  color: white;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  font-family: 'Fredoka', sans-serif;
+  box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+}
+
+.submit-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(255, 107, 157, 0.6);
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error-message {
+  background: #FFE5E5;
+  color: #D32F2F;
+  padding: 1rem;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.back-link {
+  display: block;
+  text-align: center;
+  margin-top: 1.5rem;
+  color: #666;
+  text-decoration: none;
+  font-size: 1.1rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.back-link:hover {
+  color: #FF6B9D;
+}
+
+/* Success Styles */
+.success-box {
+  text-align: center;
+}
+
+.success-icon {
+  font-size: 6rem;
+  margin-bottom: 1rem;
+}
+
+.success-title {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.5rem;
+  color: #4ECDC4;
+  margin-bottom: 1rem;
+}
+
+.success-message {
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 2rem;
+}
+
+.link-box {
+  background: #F5F5F5;
+  border-radius: 15px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.link-input {
+  flex: 1;
+  min-width: 200px;
+  padding: 1rem;
+  border: 2px solid #E0E0E0;
+  border-radius: 10px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1rem;
+}
+
+.copy-btn {
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Fredoka', sans-serif;
+  transition: all 0.3s ease;
+}
+
+.copy-btn:hover {
+  transform: scale(1.05);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.preview-btn, .home-btn {
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  font-family: 'Fredoka', sans-serif;
+  transition: all 0.3s ease;
+}
+
+.preview-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.home-btn {
+  background: linear-gradient(135deg, #FF6B9D 0%, #C779D0 100%);
+  color: white;
+}
+
+.preview-btn:hover, .home-btn:hover {
+  transform: translateY(-3px);
+}
+
+.email-notice {
+  margin-top: 2rem;
+  padding: 1rem;
+  background: #E8F5E9;
+  color: #2E7D32;
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+  .create-box, .success-box {
+    padding: 2rem;
+  }
+
+  .create-title, .success-title {
+    font-size: 2rem;
+  }
+
+  .link-box {
+    flex-direction: column;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .preview-btn, .home-btn {
+    width: 100%;
+  }
+}

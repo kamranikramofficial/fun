@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Congratulations Graduate! 🎓</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .caps {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .cap {
+            position: absolute;
+            font-size: 2rem;
+            animation: toss 5s ease-in-out infinite;
+        }
+
+        .cap:nth-child(1) { left: 15%; animation-delay: 0s; }
+        .cap:nth-child(2) { left: 40%; animation-delay: 1s; }
+        .cap:nth-child(3) { left: 65%; animation-delay: 2s; }
+        .cap:nth-child(4) { left: 85%; animation-delay: 1.5s; }
+
+        @keyframes toss {
+            0% {
+                bottom: 0;
+                transform: rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            100% {
+                bottom: 100vh;
+                transform: rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .input-section {
+            position: relative;
+            z-index: 10;
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            animation: zoomIn 0.8s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .input-section h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5rem;
+            color: #4facfe;
+            margin-bottom: 1rem;
+        }
+
+        .name-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            font-size: 1.2rem;
+            border: 3px solid #4facfe;
+            border-radius: 15px;
+            font-family: 'Fredoka', sans-serif;
+            margin: 1.5rem 0;
+            outline: none;
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 1.2rem 2rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-family: 'Fredoka', sans-serif;
+            box-shadow: 0 10px 30px rgba(79, 172, 254, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .card-display {
+            position: relative;
+            z-index: 10;
+            background: white;
+            padding: 4rem 3rem;
+            border-radius: 30px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 800px;
+            width: 90%;
+            display: none;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-display.active { display: block; }
+
+        .grad-icon {
+            font-size: 8rem;
+            animation: spin 3s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            50% {
+                transform: rotate(20deg);
+            }
+        }
+
+        .grad-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 2rem 0;
+        }
+
+        .grad-name {
+            font-size: 2.5rem;
+            color: #4facfe;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .grad-message {
+            font-size: 1.6rem;
+            color: #555;
+            line-height: 1.8;
+            margin: 2rem 0;
+        }
+
+        .back-btn {
+            margin-top: 2rem;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-family: 'Fredoka', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .grad-title { font-size: 2.5rem; }
+            .grad-name { font-size: 2rem; }
+            .grad-icon { font-size: 5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="caps">
+        <div class="cap">🎓</div>
+        <div class="cap">🎓</div>
+        <div class="cap">🎓</div>
+        <div class="cap">🎓</div>
+    </div>
+
+    <div class="input-section" id="inputSection">
+        <h1>🎓 Graduation Card</h1>
+        <p>Enter the graduate's name to celebrate their success!</p>
+        <input type="text" class="name-input" id="nameInput" placeholder="Enter name..." autofocus>
+        <button class="generate-btn" onclick="generateCard()">
+            🎓 Create Graduation Card 🎓
+        </button>
+    </div>
+
+    <div class="card-display" id="cardDisplay">
+        <div class="grad-icon">🎓</div>
+        <h1 class="grad-title">Congratulations!</h1>
+        <h2 class="grad-name" id="displayName"></h2>
+        <p class="grad-message">
+            🎉 You did it! Your hard work has paid off! 🎉<br>
+            This is just the beginning of an amazing journey. 🌟<br>
+            The world is yours to conquer! 🚀<br>
+            Wishing you all the success in your future endeavors! 💪
+        </p>
+        <button class="back-btn" onclick="resetCard()">Create Another Card</button>
+    </div>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const nameFromUrl = urlParams.get('name');
+            if (nameFromUrl) {
+                document.getElementById('nameInput').value = nameFromUrl;
+                generateCard();
+            }
+        });
+
+        function generateCard() {
+            const nameInput = document.getElementById('nameInput');
+            const name = nameInput.value.trim();
+            
+            if (!name) {
+                nameInput.focus();
+                return;
+            }
+            
+            document.getElementById('displayName').textContent = name;
+            document.getElementById('inputSection').style.display = 'none';
+            document.getElementById('cardDisplay').classList.add('active');
+        }
+
+        function resetCard() {
+            document.getElementById('inputSection').style.display = 'block';
+            document.getElementById('cardDisplay').classList.remove('active');
+            document.getElementById('nameInput').value = '';
+            document.getElementById('nameInput').focus();
+        }
+
+        document.getElementById('nameInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') generateCard();
+        });
+    </script>
+</body>
+</html>

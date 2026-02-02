@@ -1,0 +1,92 @@
+.simple-card-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background-attachment: fixed;
+}
+
+.proposal-bg {
+  background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+}
+
+.marriage-bg {
+  background: linear-gradient(135deg, #ffeaa7 0%, #fd79a8 50%, #fdcb6e 100%);
+}
+
+.anniversary-bg {
+  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+.graduation-bg {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.simple-card {
+  background: white;
+  border-radius: 30px;
+  padding: 4rem 3rem;
+  max-width: 800px;
+  width: 100%;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.card-emoji {
+  font-size: 8rem;
+  margin-bottom: 1.5rem;
+}
+
+.card-main-title {
+  font-family: 'Pacifico', cursive;
+  font-size: 3.5rem;
+  background: linear-gradient(135deg, #FF6B9D 0%, #C779D0 50%, #FFC371 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+}
+
+.card-recipient-name {
+  font-size: 2.5rem;
+  color: #FF6B9D;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+.card-message {
+  font-size: 1.5rem;
+  color: #555;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+.card-sender {
+  font-size: 1.3rem;
+  color: #999;
+  font-style: italic;
+  margin-top: 2rem;
+}
+
+@media (max-width: 768px) {
+  .simple-card {
+    padding: 3rem 2rem;
+  }
+
+  .card-emoji {
+    font-size: 5rem;
+  }
+
+  .card-main-title {
+    font-size: 2.5rem;
+  }
+
+  .card-recipient-name {
+    font-size: 2rem;
+  }
+
+  .card-message {
+    font-size: 1.2rem;
+  }
+}

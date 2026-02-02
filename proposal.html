@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Marry Me? 💍</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FFD700;
+            --secondary: #FFC371;
+            --accent: #FF69B4;
+            --success: #4ECDC4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        .star:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+        .star:nth-child(2) { left: 30%; top: 50%; animation-delay: 0.5s; }
+        .star:nth-child(3) { left: 60%; top: 30%; animation-delay: 1s; }
+        .star:nth-child(4) { left: 80%; top: 60%; animation-delay: 1.5s; }
+        .star:nth-child(5) { left: 20%; top: 70%; animation-delay: 2s; }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .input-section {
+            position: relative;
+            z-index: 10;
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            animation: zoomIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .input-section h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .name-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            font-size: 1.2rem;
+            border: 3px solid var(--primary);
+            border-radius: 15px;
+            font-family: 'Fredoka', sans-serif;
+            margin: 1.5rem 0;
+            outline: none;
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 1.2rem 2rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-family: 'Fredoka', sans-serif;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .card-display {
+            position: relative;
+            z-index: 10;
+            background: white;
+            padding: 4rem 3rem;
+            border-radius: 30px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 800px;
+            width: 90%;
+            display: none;
+            animation: ringShine 1.5s ease-out;
+        }
+
+        @keyframes ringShine {
+            0% { opacity: 0; transform: rotateY(90deg); }
+            100% { opacity: 1; transform: rotateY(0); }
+        }
+
+        .card-display.active { display: block; }
+
+        .ring-icon {
+            font-size: 8rem;
+            animation: ringFloat 2s ease-in-out infinite;
+            display: inline-block;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+        }
+
+        @keyframes ringFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .proposal-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #FFD700 0%, #FF69B4 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 2rem 0;
+        }
+
+        .proposal-name {
+            font-size: 2.5rem;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .proposal-message {
+            font-size: 1.6rem;
+            color: #555;
+            line-height: 1.8;
+            margin: 2rem 0;
+        }
+
+        .back-btn {
+            margin-top: 2rem;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-family: 'Fredoka', sans-serif;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .proposal-title { font-size: 2.5rem; }
+            .proposal-name { font-size: 2rem; }
+            .ring-icon { font-size: 5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars">
+        <div class="star">✨</div>
+        <div class="star">⭐</div>
+        <div class="star">✨</div>
+        <div class="star">⭐</div>
+        <div class="star">✨</div>
+    </div>
+
+    <div class="input-section" id="inputSection">
+        <h1>💍 Proposal Card</h1>
+        <p>Enter their name for the most important question!</p>
+        <input type="text" class="name-input" id="nameInput" placeholder="Enter name..." autofocus>
+        <button class="generate-btn" onclick="generateCard()">
+            💍 Create Proposal Card 💍
+        </button>
+    </div>
+
+    <div class="card-display" id="cardDisplay">
+        <div class="ring-icon">💍</div>
+        <h1 class="proposal-title">Will You Marry Me?</h1>
+        <h2 class="proposal-name" id="displayName"></h2>
+        <p class="proposal-message">
+            ✨ You are my forever and always ✨<br>
+            From the moment I met you, I knew you were special.<br>
+            Let's spend the rest of our lives together! 💕<br>
+            Will you make me the happiest person alive? 🌟
+        </p>
+        <button class="back-btn" onclick="resetCard()">Create Another Card</button>
+    </div>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const nameFromUrl = urlParams.get('name');
+            if (nameFromUrl) {
+                document.getElementById('nameInput').value = nameFromUrl;
+                generateCard();
+            }
+        });
+
+        function generateCard() {
+            const nameInput = document.getElementById('nameInput');
+            const name = nameInput.value.trim();
+            
+            if (!name) {
+                nameInput.focus();
+                return;
+            }
+            
+            document.getElementById('displayName').textContent = name;
+            document.getElementById('inputSection').style.display = 'none';
+            document.getElementById('cardDisplay').classList.add('active');
+        }
+
+        function resetCard() {
+            document.getElementById('inputSection').style.display = 'block';
+            document.getElementById('cardDisplay').classList.remove('active');
+            document.getElementById('nameInput').value = '';
+            document.getElementById('nameInput').focus();
+        }
+
+        document.getElementById('nameInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') generateCard();
+        });
+    </script>
+</body>
+</html>

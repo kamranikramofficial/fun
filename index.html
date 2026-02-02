@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CelebrationCards - Spread Joy & Love</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="floating-hearts">
+        <div class="heart" style="--delay: 0s; --x: 10%;"></div>
+        <div class="heart" style="--delay: 2s; --x: 85%;"></div>
+        <div class="heart" style="--delay: 4s; --x: 50%;"></div>
+        <div class="heart" style="--delay: 1s; --x: 75%;"></div>
+        <div class="heart" style="--delay: 3s; --x: 25%;"></div>
+    </div>
+
+    <div class="confetti-container" id="confetti"></div>
+
+    <header class="main-header">
+        <div class="logo-container">
+            <h1 class="logo">CelebrationCards</h1>
+            <p class="tagline">✨ Make Every Moment Magical ✨</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2 class="hero-title">Create Beautiful Cards</h2>
+            <p class="hero-subtitle">Personalized animated cards that touch hearts</p>
+        </section>
+
+        <section class="card-grid">
+            <div class="event-card birthday-card" data-event="birthday">
+                <div class="card-icon">🎂</div>
+                <h3 class="card-title">Birthday Wishes</h3>
+                <p class="card-desc">Celebrate another amazing year</p>
+                <button class="card-btn" onclick="window.location.href='birthday.html'">
+                    Create Card
+                    <span class="btn-shine"></span>
+                </button>
+            </div>
+
+            <div class="event-card valentine-card" data-event="valentine">
+                <div class="card-icon">💕</div>
+                <h3 class="card-title">Valentine's Day</h3>
+                <p class="card-desc">Express your love in a special way</p>
+                <button class="card-btn" onclick="window.location.href='valentine.html'">
+                    Create Card
+                    <span class="btn-shine"></span>
+                </button>
+            </div>
+
+            <div class="event-card proposal-card" data-event="proposal">
+                <div class="card-icon">💍</div>
+                <h3 class="card-title">Proposal</h3>
+                <p class="card-desc">Pop the question with style</p>
+                <button class="card-btn" onclick="window.location.href='proposal.html'">
+                    Create Card
+                    <span class="btn-shine"></span>
+                </button>
+            </div>
+
+            <div class="event-card marriage-card" data-event="marriage">
+                <div class="card-icon">💒</div>
+                <h3 class="card-title">Marriage Wishes</h3>
+                <p class="card-desc">Congratulate the happy couple</p>
+                <button class="card-btn" onclick="window.location.href='marriage.html'">
+                    Create Card
+                    <span class="btn-shine"></span>
+                </button>
+            </div>
+
+            <div class="event-card anniversary-card" data-event="anniversary">
+                <div class="card-icon">🌹</div>
+                <h3 class="card-title">Anniversary</h3>
+                <p class="card-desc">Celebrate your love journey</p>
+                <button class="card-btn" onclick="window.location.href='anniversary.html'">
+                    Create Card
+                    <span class="btn-shine"></span>
+                </button>
+            </div>
+
+            <div class="event-card graduation-card" data-event="graduation">
+                <div class="card-icon">🎓</div>
+                <h3 class="card-title">Graduation</h3>
+                <p class="card-desc">Celebrate academic success</p>
+                <button class="card-btn" onclick="window.location.href='graduation.html'">
+                    Create Card
+                    <span class="btn-shine"></span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>Made with ❤️ for spreading joy</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
